@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blank's Rhythm Game Launcher</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- JSZip 3.10.1, vendored; matches cdnjs SRI sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg== -->
+  <script src="vendor/jszip.min.js"></script>
+</head>
+<body>
+  <canvas id="swirls" class="swirls" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-text">BLANK'S</span>
+      <span class="badge">rhythm game launcher</span>
+    </div>
+
+    <div class="controls">
+      <label class="select-wrap">
+        <span class="sr-only">Engine and version</span>
+        <select id="versionSelect" class="hub-select">
+          <option value="">Loading versions...</option>
+        </select>
+      </label>
+      <button id="homeBtn" class="hub-btn hidden">HOME</button>
+      <button id="modsToggleBtn" class="hub-btn">MODS</button>
+      <button id="keysToggleBtn" class="hub-btn">KEYS</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="welcomeOverlay" class="welcome-overlay">
+      <h1 class="hero-title">Blank's<br /><span>Rhythm Game Launcher</span></h1>
+      <button id="launchBtn" class="moon" aria-label="Play the selected version">
+        <span class="moon-label">PLAY</span>
+        <span id="moonVersion" class="moon-version"></span>
+      </button>
+      <div id="statusBar" class="status-pill" role="status">Starting up...</div>
+    </div>
+
+    <iframe id="gameFrame" title="Game viewport" allow="fullscreen; gamepad; autoplay" allowfullscreen></iframe>
+
+    <aside id="modDrawer" class="drawer hidden" aria-label="Mod loader">
+      <div class="drawer-header">
+        <h2>Mods</h2>
+        <button id="closeDrawerBtn" class="close-btn" aria-label="Close mods">✕</button>
+      </div>
+
+      <label id="dropZone" class="drop-zone">
+        <input type="file" id="modUpload" accept=".zip,.exe,.rar,.7z" hidden />
+        <strong>Drop a .zip mod here</strong>
+        <span>or a zipped game folder (with its .exe) · click to browse</span>
+      </label>
+
+      <div id="modList" class="mod-list"></div>
+
+      <button id="clearModsBtn" class="hub-btn btn-danger">Clear all mods</button>
+    </aside>
+
+    <aside id="keysDrawer" class="drawer hidden" aria-label="Keybinds">
+      <div class="drawer-header">
+        <h2>Keybinds</h2>
+        <button id="closeKeysBtn" class="close-btn" aria-label="Close keybinds">✕</button>
+      </div>
+
+      <p class="drawer-note">Click a lane, then press the key you want for it. Arrow keys always keep working too.</p>
+
+      <div id="keyRows" class="key-rows"></div>
+
+      <div class="preset-row">
+        <button class="hub-btn btn-preset" data-preset="arrows">Arrows</button>
+        <button class="hub-btn btn-preset" data-preset="dfjk">DFJK</button>
+        <button class="hub-btn btn-preset" data-preset="askl">ASKL</button>
+      </div>
+
+      <p class="drawer-note">Applies to every version, including menus, and changes take effect right away, even mid-song.</p>
+    </aside>
+  </main>
+
+  <script src="swirls.js"></script>
+  <script src="launcher.js"></script>
+</body>
+</html>

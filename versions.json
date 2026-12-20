@@ -1,0 +1,14 @@
+[
+  { "id": "v0.8.7", "engine": "V-Slice", "label": "v0.8.7 (Latest)", "path": "./builds/v0.8.7/index.html", "modFormat": "polymod" },
+  { "id": "v0.8.6", "engine": "V-Slice", "label": "v0.8.6", "path": "./builds/v0.8.6/index.html", "modFormat": "polymod" },
+  { "id": "v0.8.4", "engine": "V-Slice", "label": "v0.8.4 (SDL3 Update)", "path": "./builds/v0.8.4/index.html", "modFormat": "polymod" },
+  { "id": "v0.7.2", "engine": "V-Slice", "label": "v0.7.2", "path": "./builds/v0.7.2/index.html", "modFormat": "polymod" },
+  { "id": "v0.6.3", "engine": "V-Slice", "label": "v0.6.3", "path": "./builds/v0.6.3/index.html", "modFormat": "polymod" },
+  { "id": "v0.5.3", "engine": "V-Slice", "label": "v0.5.3 (Save Fix)", "path": "./builds/v0.5.3/index.html", "modFormat": "polymod" },
+  { "id": "v0.4.1", "engine": "V-Slice", "label": "v0.4.1", "path": "./builds/v0.4.1/index.html", "modFormat": "polymod" },
+  { "id": "v0.3.3", "engine": "V-Slice", "label": "v0.3.3 (Weekend 1)", "path": "./builds/v0.3.3/index.html", "modFormat": "polymod" },
+  { "id": "psych-1.0.4", "engine": "Psych Engine", "label": "1.0.4", "path": "./builds/psych-1.0.4/index.html", "modFormat": "psych" },
+  { "id": "pslice-3.4.2", "engine": "P-Slice", "label": "3.4.2", "path": "./builds/pslice-3.4.2/index.html" },
+  { "id": "fpsplus-9.1.2", "engine": "FPS Plus", "label": "9.1.2", "path": "./builds/fpsplus-9.1.2/index.html" },
+  { "id": "codename-1.1.0", "engine": "Codename Engine", "label": "1.1.0", "path": "./builds/codename-1.1.0/index.html" }
+]
